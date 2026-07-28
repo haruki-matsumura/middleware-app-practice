@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
+use app\Http\Middleware\AdminMiddleware;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,4 +19,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 // 管理者ページ（ミドルウェア未適用 - 受講生が実装する）
-Route::get('/admin', [AdminController::class, 'index']);
+Route::middleware(['auth', 'admin'])->group(function(){
+    Route::get('/admin', [AdminController::class, 'index'])->middleware('admin');
+});
